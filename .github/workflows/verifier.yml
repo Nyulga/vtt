@@ -24,5 +24,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Base Supabase locale dans Docker pour les tests d'intégration (ADR 004) : aucun secret,
+      # la CLI est celle du fichier de verrouillage.
+      - run: pnpm base:demarrer
       - run: pnpm verifier
       - run: pnpm build
