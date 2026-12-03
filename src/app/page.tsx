@@ -1,14 +1,16 @@
-// Page d'accueil provisoire : elle montre le design system en place, sans aucune fonctionnalité.
-// Le lot 1 la remplace par la création d'une table (lots.md).
+// Accueil : le visiteur donne un nom à sa table, l'action serveur la crée et l'envoie sur sa page.
 import { Parchemin } from "@/components/design-system/Parchemin";
 import { TitrePage } from "@/components/design-system/TitrePage";
+import { FormulaireCreationTable } from "@/components/tables/FormulaireCreationTable";
+import { creerTableDepuisFormulaire } from "./actions-tables";
 
 export default function Accueil() {
   return (
     <main>
       <Parchemin>
         <TitrePage>Table de jeu virtuelle</TitrePage>
-        <p>Le grimoire est prêt. Les tables de jeu arrivent bientôt.</p>
+        <p>Nomme ta table : c&apos;est le nom que tes joueurs liront sur l&apos;invitation. Tu en deviendras le meneur.</p>
+        <FormulaireCreationTable action={creerTableDepuisFormulaire} />
       </Parchemin>
     </main>
   );

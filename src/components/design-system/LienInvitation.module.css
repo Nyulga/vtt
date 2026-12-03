@@ -1,0 +1,37 @@
+/* Styles du LienInvitation : une lettre sur papier clair, avec le lien tracé à la plume. */
+.lettre {
+  display: grid;
+  gap: var(--espace-2);
+  margin-block: var(--espace-4);
+  padding: var(--espace-4);
+  background: var(--papier-lettre);
+  color: var(--encre);
+  border: var(--trait) solid var(--page-bord);
+  box-shadow: var(--ombre-bouton);
+}
+
+.lettre label {
+  font: var(--taille-petite) var(--f-titre);
+  color: var(--encre-pale);
+}
+
+.lettre input {
+  font: var(--taille-plume) var(--f-plume);
+  color: var(--encre);
+  width: 100%;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--encre) 6%, transparent);
+  border: var(--trait) dashed var(--page-bord);
+  padding: var(--espace-2);
+}
+
+.lettre button {
+  justify-self: start;
+}
+
+.statut {
+  min-height: 1lh;
+  margin: 0;
+  font: italic var(--taille-texte) var(--f-plume);
+  color: var(--succes);
+}

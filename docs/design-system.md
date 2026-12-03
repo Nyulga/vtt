@@ -35,6 +35,7 @@ Les polices (UnifrakturMaguntia, IM Fell English SC, IM Fell English, EB Garamon
 | `TitrePage` | le titre d'un écran, un vrai `h1` à `h3` | `children`, `niveau` (1 par défaut) |
 | `Bouton` | une action ; `plume` pour l'action principale, `bois` pour les actions sur la table | `variante`, `type` (`button` par défaut), et celles d'un `<button>` |
 | `Champ` | une saisie avec son libellé, une aide et une erreur reliées | `libelle`, `aide`, `erreur`, et celles d'un `<input>` |
+| `LienInvitation` | la lettre d'invitation : le lien en lecture seule, un bouton « Copier le lien » et la confirmation « Lien copié. » annoncée aux lecteurs d'écran (`role="status"`) | `lien` |
 
 `base.css` pose le fond de table, le focus clavier visible partout et la coupure des animations quand l'utilisateur la demande.
 
