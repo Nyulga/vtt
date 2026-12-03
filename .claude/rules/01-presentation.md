@@ -35,7 +35,8 @@ Afficher la table de jeu et transmettre les actions des joueurs. C'est la seule 
 
 ## Comment vérifier
 - `git grep -nE "from ['\"](@/data|.*/data/|@supabase)" -- src/app src/components` est vide.
-- `git grep -nE "#[0-9a-fA-F]{3,8}\b" -- "src/**/*.module.css" "src/app/*.tsx" "src/components/*.tsx"` est vide.
+- `git grep -nE "#[0-9a-fA-F]{3,8}\b" -- "src/app/*.tsx" "src/components/*.tsx"` est vide.
+- `git grep -nE "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|[0-9.]+(rem|px)\b" -- "src/**/*.module.css"` est vide : couleurs et tailles passent par les tokens.
 - `git grep -n "outline: none" -- src` est vide.
 - `git grep -n dangerouslySetInnerHTML -- src` est vide.
 - `pnpm lint` passe : il inclut les contrôles d'accessibilité de jsx-a11y.
