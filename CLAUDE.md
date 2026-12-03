@@ -8,7 +8,7 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 ## Commandes
 
 - Lancer l'app en local : `pnpm dev` (http://localhost:3000)
-- Tests : `pnpm test` (Vitest, passe aussi quand il n'y a aucun test)
+- Tests : `pnpm test` (Vitest ; échoue si aucun test n'est trouvé)
 - Un seul fichier de test : `pnpm test _test_/<chemin>.test.ts`
 - Lint : `pnpm lint`
 - Build : `pnpm build`

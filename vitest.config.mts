@@ -8,7 +8,6 @@ export default defineConfig({
     alias: { "@": path.resolve(import.meta.dirname, "src") },
   },
   test: {
-    passWithNoTests: true,
     projects: [
       {
         test: {
