@@ -1,5 +1,5 @@
 // Identité anonyme du visiteur : sans compte ni mot de passe, c'est elle qui fait de lui le meneur
-// de ses tables et que les règles d'accès de la base reconnaissent (décision du lot 1).
+// de ses tables et que les règles d'accès de la base reconnaissent (ADR 005).
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Seule l'absence de session donne une nouvelle identité. Une session illisible (réseau, jeton

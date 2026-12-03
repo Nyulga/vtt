@@ -73,7 +73,7 @@ En plus :
 
 Pour toute règle métier : **rouge → vert → refactorisation**. Le test est écrit d'abord et vu en échec **pour la bonne raison** (une assertion, pas une erreur d'import ou de syntaxe).
 
-**Rangement** : tous les tests vivent dans `_test_/` à la racine, jamais à côté du code : `_test_/integration/` pour les tests d'intégration, `_test_/unitaires/<couche>/` pour les tests unitaires (`donnees`, `services`, `presentation`).
+**Rangement** : tous les tests vivent dans `_test_/` à la racine, jamais à côté du code : `_test_/integration/` pour les tests d'intégration, `_test_/unitaires/<couche>/` pour les tests unitaires (`donnees`, `services`, `presentation`), `_test_/bout-en-bout/` pour les parcours dans un vrai navigateur (Playwright, fichiers `*.parcours.ts`).
 
 **Tests d'intégration d'abord** : avant de coder un lot, chaque critère d'acceptation devient un test d'intégration qui traverse les couches (service et vraie couche données), dans `_test_/integration/`. Ces tests sont écrits et vus rouges **avant** le moindre code du lot, puis doivent tous être verts à la fin. On ne modifie pas un test d'intégration pour le faire passer : si le critère change, on le dit et on demande l'accord.
 
