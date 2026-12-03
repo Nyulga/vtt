@@ -19,3 +19,6 @@ LISEZMOI.md
 
 # Captures et journaux du MCP Playwright
 .playwright-mcp/
+
+# État du harnais (outil privé) : reste en local
+.claude/harnais.md
