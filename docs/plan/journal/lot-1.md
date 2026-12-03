@@ -28,21 +28,27 @@ Tenu par le coordinateur du skill `lot`, dans `docs/plan/journal/lot-1.md`. Une 
   Tests  12 failed (12)
   ```
 - **Préparation** : connexion anonyme activée dans `supabase/config.jsonc` (décision du plan), `@supabase/supabase-js` ajouté, projet Vitest `integration` qui remet la base locale à zéro avant la série (`_test_/integration/preparer-base.ts`).
-- **Commit de référence** : `<sha>`
+- **Commit de référence** : `24687ce`
 
-## Étape 1 · <nom de l'étape>
+## Étape 1 · Service des tables
 
-- **Agent** : `<agent>` (<modèle>, effort <effort>)
-- **Tests ajoutés** : chacun avec le critère qu'il prouve
-- **Sortie rouge** (extrait) :
+- **Agent** : `dev-service` (Sonnet, effort élevé)
+- **Fichiers** : `src/services/tables/` (`contrat-tables.ts`, `hasard.ts`, `nom-de-table.ts`, `code-invitation.ts`, `lien-invitation.ts`, `service-tables.ts`) ; tests dans `_test_/unitaires/services/tables/` avec un dépôt en mémoire et un hasard prévisible.
+- **Tests ajoutés** (24) : validation du nom (critère 3 : vide, espaces, 60, 61, espaces autour retirés, dépôt non appelé), code d'invitation de 10 lettres et chiffres tiré du hasard injecté et lien `<origine>/rejoindre/<code>` (critère 2), création avec le meneur et ouverture d'une table absente (critère 1).
+- **Sortie rouge** (extrait, signatures seules avant le code) :
   ```text
-  …
+  Tests  21 failed | 3 passed (24)
+  AssertionError: expected { ok: true, nom: '' } to deeply equal { ok: false, …(1) }
+  AssertionError: expected '' to match /^[A-Za-z0-9]{10}$/
+  AssertionError: expected { id: '', nom: '', meneurId: '', …(1) } to be null
   ```
-- **Sortie verte** (extrait) :
+- **Sortie verte** :
   ```text
-  …
+  Test Files  4 passed (4)
+       Tests  24 passed (24)
   ```
-- **Commit** : `<sha>`
+- **Contrôle du coordinateur** : lint et doublons verts ; aucun `Math.random(`, `Date.now(`, `new Date(` dans `src/services` ; cassage exprès de la limite de 60 → 3 tests rouges. `pnpm types` garde une erreur attendue (`@/composition/tables` sans `creerServicesTables`, étape 3) et les tests d'intégration restent rouges jusqu'aux étapes 2 et 3.
+- **Commit** : voir ci-dessous (`feat(lot-1): service des tables`).
 
 ## Vérification
 
