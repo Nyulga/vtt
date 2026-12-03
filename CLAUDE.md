@@ -12,10 +12,11 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 - Un seul fichier de test : `pnpm test _test_/<chemin>.test.ts`
 - Lint : `pnpm lint`
 - Build : `pnpm build`
+- Tests de bout en bout (vrai navigateur, `next dev` sur le port 3200, échouent sur toute erreur en console) : `pnpm bout-en-bout`
 - Base de test locale (Docker doit tourner, ADR 004) : `pnpm base:demarrer`, `pnpm base:reinitialiser` (remet à zéro et rejoue `supabase/migrations/`), `pnpm base:arreter`. Jamais la base en ligne pour les tests.
 - Types seuls : `pnpm types` · doublons seuls : `pnpm duplication`
 - CI : GitHub relance `pnpm verifier` et `pnpm build` à chaque push sur `dev` et chaque PR vers `main` (`.github/workflows/verifier.yml`) ; `gh run list --limit 1` donne le dernier résultat.
-- Vérification complète, à lancer avant chaque commit : `pnpm verifier` (lint avec tailles, complexité, frontières entre couches, imports circulaires et aucune désactivation ; types ; doublons ≤ 2 % ; tests).
+- Vérification complète, à lancer avant chaque commit : `pnpm verifier` (lint avec tailles, complexité, frontières entre couches, imports circulaires et aucune désactivation ; types ; doublons ≤ 2 % ; tests ; parcours de bout en bout). La base locale doit tourner.
 
 ## Outils MCP
 
@@ -28,7 +29,7 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 
 - Trois couches : présentation, service, données (ADR 002). Les règles de chaque couche sont dans `.claude/rules/`, avec `00-principes.md` qui s'applique partout. Avant de coder dans une couche, relis sa règle.
 - Les décisions d'architecture sont dans `docs/decisions/`. Lis-les avant de proposer un choix d'architecture.
-- Tous les tests vivent dans `_test_/` : `_test_/integration/` et `_test_/unitaires/<couche>/`.
+- Tous les tests vivent dans `_test_/` : `_test_/integration/`, `_test_/unitaires/<couche>/` et `_test_/bout-en-bout/` (fichiers `*.parcours.ts`, Playwright).
 
 ## Façon de travailler
 

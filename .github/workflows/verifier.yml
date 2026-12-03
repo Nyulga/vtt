@@ -27,5 +27,16 @@ jobs:
       # Base Supabase locale dans Docker pour les tests d'intégration (ADR 004) : aucun secret,
       # la CLI est celle du fichier de verrouillage.
       - run: pnpm base:demarrer
+      # L'app servie aux tests de bout en bout lit l'adresse et la clé publique de cette base
+      # locale (valeurs de développement, pas des secrets) dans .env.local.
+      - run: |
+          pnpm exec supabase status -o json | node -e '
+            let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
+              const j = JSON.parse(s.slice(s.indexOf("{")));
+              require("fs").writeFileSync(".env.local",
+                `NEXT_PUBLIC_SUPABASE_URL=${j.API_URL}\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${j.PUBLISHABLE_KEY}\n`);
+            });'
+      # Le navigateur des tests de bout en bout, à la version attendue par @playwright/test.
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm verifier
       - run: pnpm build

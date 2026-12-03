@@ -10,10 +10,11 @@
     "test": "vitest run",
     "types": "next typegen && tsc --noEmit",
     "duplication": "jscpd src --threshold 2 --min-lines 5 --reporters console --format typescript,tsx,css",
-    "verifier": "pnpm lint && pnpm types && pnpm duplication && pnpm test",
+    "verifier": "pnpm lint && pnpm types && pnpm duplication && pnpm test && pnpm bout-en-bout",
     "base:demarrer": "supabase start",
     "base:arreter": "supabase stop",
-    "base:reinitialiser": "supabase db reset"
+    "base:reinitialiser": "supabase db reset",
+    "bout-en-bout": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -23,6 +24,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^20",
