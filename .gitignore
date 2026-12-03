@@ -37,3 +37,6 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 .pnpm-debug.log*
+
+# Notice pour agents recréée par `next dev` : doublon de CLAUDE.md et Context7 (étape 1)
+AGENTS.md

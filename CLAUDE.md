@@ -12,7 +12,8 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 - Un seul fichier de test : `pnpm test _test_/<chemin>.test.ts`
 - Lint : `pnpm lint`
 - Build : `pnpm build`
-- Vérification complète (lint, types, tests, tailles, doublons) : `pnpm verifier`. Pas encore installée : elle arrive avec l'étape des fondations.
+- Types seuls : `pnpm types` · doublons seuls : `pnpm duplication`
+- Vérification complète, à lancer avant chaque commit : `pnpm verifier` (lint avec tailles, complexité, frontières entre couches, imports circulaires et aucune désactivation ; types ; doublons ≤ 2 % ; tests).
 
 ## Outils MCP
 
@@ -23,13 +24,13 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 
 ## Architecture
 
-- Trois couches : présentation, service, données (ADR 002). Les règles de chaque couche sont dans `.claude/rules/`, avec `00-principes.md` qui s'applique partout.
+- Trois couches : présentation, service, données (ADR 002). Les règles de chaque couche sont dans `.claude/rules/`, avec `00-principes.md` qui s'applique partout. Avant de coder dans une couche, relis sa règle.
 - Les décisions d'architecture sont dans `docs/decisions/`. Lis-les avant de proposer un choix d'architecture.
 - Tous les tests vivent dans `_test_/` : `_test_/integration/` et `_test_/unitaires/<couche>/`.
 
 ## Façon de travailler
 
-- On ne code aucun écran sans le design system.
+- On ne code aucun écran sans le design system : `docs/design-system.md`, code dans `src/components/design-system/`.
 - Le travail est découpé en lots dans `lots.md`. Un lot se traite avec le skill `lot` (`/lot N`) : tests d'intégration écrits et vus rouges d'abord, puis le code.
 - Travail en parallèle : un worktree par lot indépendant, créé par le skill `/worktree` dans `.claude/worktrees/`.
 - Vérification de chaque lot par quatre agents en parallèle : `revue`, `conformite`, `securite`, `non-regression`.
