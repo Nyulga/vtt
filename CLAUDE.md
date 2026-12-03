@@ -13,6 +13,7 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 - Lint : `pnpm lint`
 - Build : `pnpm build`
 - Types seuls : `pnpm types` · doublons seuls : `pnpm duplication`
+- CI : GitHub relance `pnpm verifier` et `pnpm build` à chaque push sur `dev` et chaque PR vers `main` (`.github/workflows/verifier.yml`) ; `gh run list --limit 1` donne le dernier résultat.
 - Vérification complète, à lancer avant chaque commit : `pnpm verifier` (lint avec tailles, complexité, frontières entre couches, imports circulaires et aucune désactivation ; types ; doublons ≤ 2 % ; tests).
 
 ## Outils MCP
@@ -31,7 +32,7 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 ## Façon de travailler
 
 - On ne code aucun écran sans le design system : `docs/design-system.md`, code dans `src/components/design-system/`.
-- Le travail est découpé en lots dans `lots.md`. Un lot se traite avec le skill `lot` (`/lot N`) : tests d'intégration écrits et vus rouges d'abord, puis le code.
+- Le travail est découpé en lots dans `lots.md`. Un lot se traite avec le skill `lot` (`/lot N`) : tests d'intégration écrits et vus rouges d'abord, puis le code. Ne démarre jamais un lot de toi-même.
 - Travail en parallèle : un worktree par lot indépendant, créé par le skill `/worktree` dans `.claude/worktrees/`.
 - Vérification de chaque lot par quatre agents en parallèle : `revue`, `conformite`, `securite`, `non-regression`.
 - Idées, bugs et constats hors lot : une issue GitHub, via le skill ou l'agent `backlog`.
