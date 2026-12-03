@@ -6,7 +6,7 @@ import { LienInvitation } from "@/components/design-system/LienInvitation";
 import { Parchemin } from "@/components/design-system/Parchemin";
 import { TitrePage } from "@/components/design-system/TitrePage";
 import { TableIntrouvable } from "@/components/tables/TableIntrouvable";
-import { servicesTablesDuVisiteur } from "@/composition/visiteur";
+import { servicesTablesEnLecture } from "@/composition/visiteur";
 
 export default function PageTable({ params }: PageProps<"/tables/[id]">) {
   return (
@@ -28,7 +28,7 @@ async function lireOrigine(): Promise<string> {
 
 async function ContenuTable({ params }: Pick<PageProps<"/tables/[id]">, "params">) {
   const { id } = await params;
-  const services = await servicesTablesDuVisiteur();
+  const services = await servicesTablesEnLecture();
   const table = await services.ouvrirTable(id, await lireOrigine());
   if (!table) return <TableIntrouvable />;
 

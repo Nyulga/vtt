@@ -5,6 +5,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { lireConfigurationSupabase } from "./configuration-supabase";
+import { OPTIONS_COOKIES_SESSION } from "./cookies-session";
+import { connecterEnAnonymeSiBesoin } from "./identite";
 import { creerServicesTables } from "./tables";
 
 async function creerClientDuVisiteur(): Promise<SupabaseClient> {
@@ -15,6 +17,7 @@ async function creerClientDuVisiteur(): Promise<SupabaseClient> {
   const magasin = await cookies();
   const { url, clePublique } = lireConfigurationSupabase();
   return createServerClient(url, clePublique, {
+    cookieOptions: OPTIONS_COOKIES_SESSION,
     cookies: {
       getAll: () => magasin.getAll(),
       setAll: (aEcrire) => {
@@ -31,16 +34,15 @@ async function creerClientDuVisiteur(): Promise<SupabaseClient> {
   });
 }
 
-// Le visiteur reçoit une identité anonyme à sa première action (décision du lot 1) : c'est elle
-// qui fait de lui le meneur de ses tables et que les règles d'accès de la base reconnaissent.
-async function connecterEnAnonymeSiBesoin(client: SupabaseClient): Promise<void> {
-  const { data } = await client.auth.getClaims();
-  if (data?.claims) return;
-  const { error } = await client.auth.signInAnonymously();
-  if (error) throw new Error(`Connexion anonyme impossible : ${error.message}`);
+// Lire une table ne donne aucune identité : un inconnu qui ouvre un lien ne crée pas de compte
+// jetable, il ne voit simplement aucune table (règles d'accès de la base).
+export async function servicesTablesEnLecture() {
+  return creerServicesTables(await creerClientDuVisiteur());
 }
 
-export async function servicesTablesDuVisiteur() {
+// Créer une table demande une identité : le visiteur qui n'en a pas en reçoit une, anonyme,
+// qui fait de lui le meneur. Seule une action serveur peut écrire son cookie.
+export async function servicesTablesEnEcriture() {
   const client = await creerClientDuVisiteur();
   await connecterEnAnonymeSiBesoin(client);
   return creerServicesTables(client);

@@ -3,12 +3,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { servicesTablesDuVisiteur } from "@/composition/visiteur";
+import { servicesTablesEnEcriture } from "@/composition/visiteur";
 import type { EtatFormulaire } from "@/components/tables/FormulaireCreationTable";
 
 export async function creerTableDepuisFormulaire(_etat: EtatFormulaire, donnees: FormData): Promise<EtatFormulaire> {
   const nom = String(donnees.get("nom") ?? "");
-  const services = await servicesTablesDuVisiteur();
+  const services = await servicesTablesEnEcriture();
   const resultat = await services.creerTable(nom);
   if (!resultat.ok) return { erreur: resultat.erreur, nom };
   redirect(`/tables/${resultat.table.id}`);

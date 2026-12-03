@@ -48,6 +48,25 @@ test("refuse un nom fait d'espaces et dit pourquoi, sans erreur en console", asy
   expect(erreurs).toEqual([]);
 });
 
+// L'identité anonyme est la seule preuve d'être le meneur : un script injecté ne doit pas pouvoir
+// la lire, et elle ne doit circuler qu'en HTTPS (constat de sécurité du lot 1).
+test("garde le cookie de session hors de portée des scripts de la page", async ({ page, context }) => {
+  await creerTable(page, "La crypte");
+  await expect(page.getByRole("heading", { level: 1, name: "La crypte" })).toBeVisible();
+
+  const cookiesDeSession = (await context.cookies()).filter((cookie) => cookie.name.startsWith("sb-"));
+
+  expect(cookiesDeSession.length).toBeGreaterThan(0);
+  for (const cookie of cookiesDeSession) {
+    expect({ nom: cookie.name, httpOnly: cookie.httpOnly, secure: cookie.secure }).toEqual({
+      nom: cookie.name,
+      httpOnly: true,
+      secure: true,
+    });
+  }
+  expect(await page.evaluate(() => document.cookie)).not.toContain("sb-");
+});
+
 test("montre « Table introuvable » à un autre visiteur, sans erreur en console", async ({ page, browser }) => {
   await creerTable(page, "La tour noire");
   await expect(page.getByRole("heading", { level: 1, name: "La tour noire" })).toBeVisible();
