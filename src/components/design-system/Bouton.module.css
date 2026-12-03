@@ -1,0 +1,34 @@
+/* Styles du Bouton : couleurs et polices viennent uniquement des tokens (tokens.css). */
+.plume {
+  font: 1.08rem var(--f-titre);
+  background: var(--rubrique);
+  color: var(--page);
+  border: 0;
+  cursor: pointer;
+  padding: 0.65em 1.4em;
+  border-radius: var(--rayon);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 25%), 0 2px 0 rgb(0 0 0 / 15%);
+}
+
+.plume:hover {
+  filter: brightness(1.08);
+}
+
+.bois {
+  font: 1rem var(--f-titre);
+  color: var(--sur-table);
+  background: transparent;
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--or) 70%, transparent);
+  border-radius: var(--rayon);
+  padding: 0.45em 1em;
+}
+
+.bois:hover {
+  background: color-mix(in srgb, var(--or) 16%, transparent);
+}
+
+.bois[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--or) 28%, transparent);
+  border-color: var(--or);
+}

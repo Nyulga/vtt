@@ -1,0 +1,7 @@
+/* Styles du TitrePage : une rubrique à l'encre rouge, comme dans les manuscrits. */
+.titre {
+  margin: 0 0 var(--espace-3);
+  font: 400 clamp(1.6rem, 3vw, 2.15rem) / 1.15 var(--f-titre);
+  color: var(--rubrique);
+  text-wrap: balance;
+}
