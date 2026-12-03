@@ -1,14 +1,14 @@
 /* Styles du Parchemin : la page claire (ou sombre la nuit) posée sur la table. */
 .parchemin {
   box-sizing: border-box;
-  max-width: 720px;
+  max-width: var(--largeur-page);
   margin: var(--espace-5) auto;
-  padding: var(--espace-5) clamp(var(--espace-4), 6vw, 52px);
-  border-radius: 4px;
+  padding: var(--espace-5) clamp(var(--espace-4), 6vw, var(--espace-5));
+  border-radius: var(--rayon);
   background: var(--page);
   color: var(--encre);
-  font: 1.1rem / 1.62 var(--f-texte);
-  box-shadow: 0 20px 40px rgb(0 0 0 / 50%);
+  font: var(--taille-texte) / var(--interligne) var(--f-texte);
+  box-shadow: var(--ombre-page);
 }
 
 .parchemin p {

@@ -20,7 +20,10 @@ Tous dans `src/components/design-system/tokens.css`, **le seul fichier** du proj
 | Joueurs | `--ruban-1` à `--ruban-5`, `--sur-ruban`, `--pion-1` à `--pion-3`, `--pion-monstre` | une couleur par joueur, et le texte sur ces couleurs |
 | Ambiance | `--lueur`, `--fibres` | la lueur de bougie, la texture du bois |
 | Polices | `--f-gothique`, `--f-titre`, `--f-plume`, `--f-texte` | lettrines, titres, écriture à la plume, texte courant |
-| Espaces | `--espace-1` (4px) à `--espace-5` (44px), `--rayon` | marges, écarts, arrondis |
+| Tailles | `--taille-petite`, `--taille-texte`, `--taille-plume`, `--taille-titre`, `--interligne`, `--interligne-titre` | libellés, texte courant, saisies, titres |
+| Espaces | `--espace-1` (4px) à `--espace-5` (44px), `--largeur-page` | marges, écarts, largeur d'une page |
+| Traits | `--trait`, `--trait-plume`, `--rayon` | bordures, soulignés de saisie, arrondis |
+| Ombres | `--ombre-bouton`, `--ombre-page` | relief des boutons et des pages posées sur la table |
 
 Les polices (UnifrakturMaguntia, IM Fell English SC, IM Fell English, EB Garamond) sont chargées par `next/font` dans `polices.ts` : elles sont servies avec l'app, sans appel à Google depuis le navigateur du joueur.
 
@@ -37,8 +40,8 @@ Les polices (UnifrakturMaguntia, IM Fell English SC, IM Fell English, EB Garamon
 
 ## Interdit
 
-- Une couleur écrite en dur (`#…`, `rgb(…)` d'une teinte) ailleurs que dans `tokens.css` : on ajoute un token.
-- Une police ou une taille de texte qui ne passe pas par `--f-*` : on réutilise un composant ou on en crée un.
+- Dans le style d'un composant (`*.module.css`) : une couleur (`#…`, `rgb(…)`, `hsl(…)`) ou une taille en `px` ou `rem` écrite en dur. Elle passe par un token ; s'il manque, on l'ajoute dans `tokens.css`. Les unités relatives (`em`, `%`, `ch`, `vw`) restent permises.
+- Une police qui ne passe pas par `--f-*`.
 - Un écran qui redessine un bouton, un champ ou un titre au lieu d'utiliser le composant.
 - Un composant sans test : un nouveau composant s'écrit en TDD, son test d'abord, dans `_test_/unitaires/presentation/design-system/`.
 

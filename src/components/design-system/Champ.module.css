@@ -6,19 +6,19 @@
 }
 
 .champ label {
-  font: 1rem var(--f-titre);
+  font: var(--taille-petite) var(--f-titre);
   color: var(--encre-pale);
 }
 
 .champ input {
-  font: 1.25rem var(--f-plume);
+  font: var(--taille-plume) var(--f-plume);
   color: var(--encre);
   background: transparent;
   width: 100%;
   box-sizing: border-box;
   border: 0;
-  border-bottom: 1.5px solid color-mix(in srgb, var(--encre-pale) 70%, transparent);
-  padding: var(--espace-1) 2px;
+  border-bottom: var(--trait-plume) solid color-mix(in srgb, var(--encre-pale) 70%, transparent);
+  padding: var(--espace-1) 0;
   border-radius: 0;
 }
 
@@ -29,7 +29,7 @@
 .aide,
 .erreur {
   margin: var(--espace-1) 0 0;
-  font: italic 1.05rem var(--f-plume);
+  font: italic var(--taille-texte) var(--f-plume);
 }
 
 .aide {
