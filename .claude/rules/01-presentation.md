@@ -21,7 +21,21 @@ Afficher la table de jeu et transmettre les actions des joueurs. C'est la seule 
 - Écrire une couleur en dur : les composants et les couleurs viennent du design system.
 - Injecter en HTML brut un texte saisi par un joueur (`dangerouslySetInnerHTML`).
 
+## Design system (ADR 003, `docs/design-system.md`)
+- Un écran assemble les composants de `src/components/design-system/` ; il ne redessine ni bouton, ni champ, ni titre.
+- Une couleur, une police ou un espacement passe par un token (`var(--…)`) ; un besoin nouveau devient un token dans `tokens.css`, jamais une valeur en dur.
+- Un nouveau composant s'écrit en TDD, son test dans `_test_/unitaires/presentation/design-system/`.
+
+## Accessibilité minimale
+- Chaque saisie a un libellé relié (le composant `Champ` le fait).
+- Le focus clavier reste visible : aucun `outline: none` sans remplacement.
+- Contraste AA entre le texte et son fond, de jour comme de nuit.
+- Les animations sont coupées quand l'utilisateur le demande (`base.css`).
+- Un écran a un seul `h1` (`TitrePage`).
+
 ## Comment vérifier
 - `git grep -nE "from ['\"](@/data|.*/data/|@supabase)" -- src/app src/components` est vide.
-- `git grep -nE "#[0-9a-fA-F]{3,8}\b" -- "src/app/*.tsx" "src/components/*.tsx"` est vide.
+- `git grep -nE "#[0-9a-fA-F]{3,8}\b" -- "src/**/*.module.css" "src/app/*.tsx" "src/components/*.tsx"` est vide.
+- `git grep -n "outline: none" -- src` est vide.
 - `git grep -n dangerouslySetInnerHTML -- src` est vide.
+- `pnpm lint` passe : il inclut les contrôles d'accessibilité de jsx-a11y.
