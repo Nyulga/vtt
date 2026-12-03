@@ -71,6 +71,18 @@ Tenu par le coordinateur du skill `lot`, dans `docs/plan/journal/lot-1.md`. Une 
 - **Correction pendant l'étape** : la contrainte du nom vérifiait la longueur brute, un nom fait d'espaces passait la base ; elle exige maintenant un nom nettoyé (`nom = btrim(nom)`), test vu rouge puis vert.
 - **Commit** : voir ci-dessous (`feat(lot-1): données des tables`).
 
+## Étape 3 · Assemblage
+
+- **Auteur** : le coordinateur (règle 04, quelques lignes de branchement)
+- **Fichiers** : `src/composition/tables.ts` (`creerServicesTables(client)` : service + dépôt Supabase + hasard cryptographique) ; `src/composition/visiteur.ts` (client Supabase du visiteur tiré de ses cookies, connexion anonyme à la première action, `servicesTablesDuVisiteur()` pour l'écran) ; `src/composition/session.ts` et `src/proxy.ts` (rafraîchissement de la session à chaque requête, doc Supabase et Next.js 16 consultées) ; `src/composition/configuration-supabase.ts` ; `.env.example` sans valeurs. Dépendance ajoutée : `@supabase/ssr` 0.12.7 (MIT, aucune vulnérabilité).
+- **Sortie verte** (les 12 tests d'intégration figés passent) :
+  ```text
+  vitest --project base-locale     Tests  23 passed (23)
+  pnpm verifier                    Test Files  10 passed (10)   Tests  59 passed (59)
+  git diff 24687ce -- _test_/integration/   (vide : tests figés inchangés)
+  ```
+- **Commit** : voir ci-dessous (`feat(lot-1): assemblage des tables`).
+
 ## Vérification
 
 | Vérificateur | Verdict | Constats corrigés | Issues créées |
