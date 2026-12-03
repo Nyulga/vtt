@@ -1,5 +1,6 @@
 // Configuration des tests (Vitest). Tous les tests vivent dans _test_/ (règle 00 §6) :
-// ceux de la présentation tournent dans un faux navigateur (jsdom), les autres dans Node.
+// ceux de la présentation tournent dans un faux navigateur (jsdom), les tests d'intégration
+// contre la base Supabase locale (ADR 004), les autres dans Node.
 import path from "node:path";
 import { defineConfig } from "vitest/config";
 
@@ -18,10 +19,20 @@ export default defineConfig({
       },
       {
         test: {
+          name: "integration",
+          environment: "node",
+          include: ["_test_/integration/**/*.test.ts"],
+          globalSetup: ["_test_/integration/preparer-base.ts"],
+          // Les visiteurs passent par le réseau local : on laisse aux requêtes le temps d'aboutir.
+          testTimeout: 20_000,
+        },
+      },
+      {
+        test: {
           name: "node",
           environment: "node",
           include: ["_test_/**/*.test.{ts,tsx}"],
-          exclude: ["_test_/unitaires/presentation/**"],
+          exclude: ["_test_/unitaires/presentation/**", "_test_/integration/**"],
         },
       },
     ],
