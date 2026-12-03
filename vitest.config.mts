@@ -19,9 +19,10 @@ export default defineConfig({
       },
       {
         test: {
-          name: "integration",
+          // Un seul projet pour tout ce qui touche la base : sa remise à zéro ne doit tourner qu'une fois.
+          name: "base-locale",
           environment: "node",
-          include: ["_test_/integration/**/*.test.ts"],
+          include: ["_test_/integration/**/*.test.ts", "_test_/unitaires/donnees/**/*.test.ts"],
           globalSetup: ["_test_/integration/preparer-base.ts"],
           // Les visiteurs passent par le réseau local : on laisse aux requêtes le temps d'aboutir.
           testTimeout: 20_000,
@@ -32,7 +33,7 @@ export default defineConfig({
           name: "node",
           environment: "node",
           include: ["_test_/**/*.test.{ts,tsx}"],
-          exclude: ["_test_/unitaires/presentation/**", "_test_/integration/**"],
+          exclude: ["_test_/unitaires/presentation/**", "_test_/integration/**", "_test_/unitaires/donnees/**"],
         },
       },
     ],

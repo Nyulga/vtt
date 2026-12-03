@@ -50,6 +50,27 @@ Tenu par le coordinateur du skill `lot`, dans `docs/plan/journal/lot-1.md`. Une 
 - **Contrôle du coordinateur** : lint et doublons verts ; aucun `Math.random(`, `Date.now(`, `new Date(` dans `src/services` ; cassage exprès de la limite de 60 → 3 tests rouges. `pnpm types` garde une erreur attendue (`@/composition/tables` sans `creerServicesTables`, étape 3) et les tests d'intégration restent rouges jusqu'aux étapes 2 et 3.
 - **Commit** : voir ci-dessous (`feat(lot-1): service des tables`).
 
+## Étape 2 · Données des tables
+
+- **Agent** : `dev-donnees` (Opus, effort élevé : un cran au-dessus, l'étape porte les autorisations)
+- **Fichiers** : migration `supabase/migrations/20261203114539_tables.sql` (table `public.tables`, RLS refusée par défaut, `select` et `insert` pour le seul meneur, rien pour `anon`) ; `src/data/tables/depot-tables-supabase.ts` (`creerDepotTablesSupabase(client): DepotTables`) ; tests dans `_test_/unitaires/donnees/`. Projet Vitest `base-locale` qui regroupe tous les tests sur la base (une seule remise à zéro).
+- **Tests ajoutés** (11) : traduction des champs, erreur de la base remontée (code en double), `trouverParId` sur id absent, d'un autre meneur, non-uuid, lecture refusée ; la base refuse un nom fait d'espaces ou entouré d'espaces (`23514`).
+- **Sortie rouge** (extraits) :
+  ```text
+  TypeError: creerDepotTablesSupabase is not a function      Tests  9 failed (9)
+  × refuse un nom fait d'espaces / avec des espaces autour
+  AssertionError: expected undefined to be '23514'           Tests  2 failed | 9 passed (11)
+  ```
+- **Sortie verte** (`vitest --project base-locale`) :
+  ```text
+  ✓ 11 tests de données   ✓ 5 tests RLS de lot-1.test.ts
+  × 7 tests de critères : TypeError: creerServicesTables is not a function (assemblage, étape 3)
+  Tests  7 failed | 16 passed (23)
+  ```
+- **Contrôle du coordinateur** : aucun `skip` ni `only` dans `_test_/` (l'agent avait laissé un bloc `describe.skip` par erreur, retiré) ; règle 03 : 1 `create table`, 1 `enable row level security`, 2 `create policy` dans la même migration, `@supabase` seulement dans `src/data`, aucun `service_role` ; lint et doublons verts ; 36 tests node et présentation verts.
+- **Correction pendant l'étape** : la contrainte du nom vérifiait la longueur brute, un nom fait d'espaces passait la base ; elle exige maintenant un nom nettoyé (`nom = btrim(nom)`), test vu rouge puis vert.
+- **Commit** : voir ci-dessous (`feat(lot-1): données des tables`).
+
 ## Vérification
 
 | Vérificateur | Verdict | Constats corrigés | Issues créées |
