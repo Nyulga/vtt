@@ -22,3 +22,18 @@ LISEZMOI.md
 
 # État du harnais (outil privé) : reste en local
 .claude/harnais.md
+
+# Dépendances, builds et fichiers générés par Next.js
+/node_modules
+/.pnp
+.pnp.*
+/coverage
+/.next/
+/out/
+/build
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+npm-debug.log*
+.pnpm-debug.log*

@@ -7,10 +7,12 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 
 ## Commandes
 
-- Tests : `pnpm test`
+- Lancer l'app en local : `pnpm dev` (http://localhost:3000)
+- Tests : `pnpm test` (Vitest, passe aussi quand il n'y a aucun test)
+- Un seul fichier de test : `pnpm test _test_/<chemin>.test.ts`
 - Lint : `pnpm lint`
 - Build : `pnpm build`
-- Vérification complète (lint, types, tests) : `pnpm verifier`. Elle existera dès l'installation de Next.js.
+- Vérification complète (lint, types, tests, tailles, doublons) : `pnpm verifier`. Pas encore installée : elle arrive avec l'étape des fondations.
 
 ## Outils MCP
 
