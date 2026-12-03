@@ -12,6 +12,7 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 - Un seul fichier de test : `pnpm test _test_/<chemin>.test.ts`
 - Lint : `pnpm lint`
 - Build : `pnpm build`
+- Base de test locale (Docker doit tourner, ADR 004) : `pnpm base:demarrer`, `pnpm base:reinitialiser` (remet à zéro et rejoue `supabase/migrations/`), `pnpm base:arreter`. Jamais la base en ligne pour les tests.
 - Types seuls : `pnpm types` · doublons seuls : `pnpm duplication`
 - CI : GitHub relance `pnpm verifier` et `pnpm build` à chaque push sur `dev` et chaque PR vers `main` (`.github/workflows/verifier.yml`) ; `gh run list --limit 1` donne le dernier résultat.
 - Vérification complète, à lancer avant chaque commit : `pnpm verifier` (lint avec tailles, complexité, frontières entre couches, imports circulaires et aucune désactivation ; types ; doublons ≤ 2 % ; tests).
