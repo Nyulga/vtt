@@ -1,0 +1,13 @@
+/* Styles du LienTexte : tokens uniquement. Même encre une fois le lien visité, pour ne jamais
+   retomber sur le violet du navigateur. Le focus clavier vient de base.css. */
+.lien,
+.lien:visited {
+  font: var(--taille-texte) var(--f-titre);
+  color: var(--rubrique);
+  text-decoration: underline;
+  text-underline-offset: var(--espace-1);
+}
+
+.lien:hover {
+  color: var(--encre);
+}

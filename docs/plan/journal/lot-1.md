@@ -105,6 +105,19 @@ Tenu par le coordinateur du skill `lot`, dans `docs/plan/journal/lot-1.md`. Une 
 - **Bug trouvé** : la console signalait `Route "/tables/[id]": Next.js encountered the unstable value Date.now() while prerendering`, levé par le client Supabase (`__loadSession`). Corrigé dans l'assemblage par `await connection()` avant la création du client (doc Next.js 16). Reproduction : ce test de fumée, rouge avant (1 erreur en console), vert après (console sans erreur, parcours refait). Pas de test automatique possible sans test de bout en bout : voir les issues.
 - Constats notés pour la vérification : lien « Retour à l'accueil » sans style du design system (violet du navigateur) ; un inconnu qui ouvre `/tables/<id>` reçoit une identité anonyme à chaque visite.
 
+## Corrections après la vérification (accord de l'utilisateur)
+
+Constats importants de `revue`, `conformite`, `securite` et `non-regression` ; mineurs envoyés en issues (#11 à #19).
+
+- **A · Identité jetable à chaque visite** : nouvelle migration `20261203124648_…` (`dev-donnees`, Opus) : lecture accordée à `anon` (la RLS ne lui montre aucune ligne) et création limitée aux colonnes `nom` et `code_invitation`. Assemblage : `servicesTablesEnLecture()` (page de la table, sans identité) et `servicesTablesEnEcriture()` (action de création). Rouge : `Lecture de la table impossible : permission denied for table tables (code 42501)` et deux insertions qui passaient (`expected undefined to be '42501'`) ; vert : 26 tests données et intégration.
+- **B · Cookies de session lisibles** : `OPTIONS_COOKIES_SESSION` (`httpOnly`, `secure`, `sameSite: lax`) partagé par le client du visiteur et le proxy. Rouge (parcours de bout en bout) : `"httpOnly": false`, `"secure": false` sur `sb-127-auth-token` ; vert après correction.
+- **C · Session remplacée en silence** : `connecterEnAnonymeSiBesoin` (déplacée dans `src/composition/identite.ts`) fait remonter une session illisible au lieu de créer une identité. Rouge : `AssertionError: promise resolved "undefined" instead of rejecting` ; vert.
+- **D · Test de reproduction de 007c433** : parcours de bout en bout Playwright (`_test_/bout-en-bout/`, dans `pnpm verifier` et la CI) qui échouent sur toute erreur en console. Sans `await connection()`, le premier parcours échoue sur l'erreur `Date.now()` ; avec, il passe. CI verte (run 47108710228).
+- **F · Lien sans style** : composant `LienTexte` du design system (`dev-presentation`, Sonnet). Son premier rouge était une erreur d'import (composant absent) ; cassage exprès par le coordinateur : sans la classe de style, `AssertionError: expected '' to contain 'lien'`.
+- **G · Cause cachée quand la base ne se remet pas à zéro** : `preparer-base.ts` donne la sortie d'erreur de la CLI (accord de l'utilisateur) ; collision reproduite par deux lancements simultanés.
+- **Test remplacé** (accord donné avec A) : « lève une erreur claire quand la base refuse la lecture elle-même » décrivait l'ancien comportement ; il devient « renvoie null, sans erreur, à un visiteur non connecté ».
+- **Sortie verte** : `pnpm verifier` → `Test Files 15 passed (15)`, `Tests 78 passed (78)`, `4 passed` (bout en bout).
+
 ## Vérification
 
 | Vérificateur | Verdict | Constats corrigés | Issues créées |
