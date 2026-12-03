@@ -14,10 +14,28 @@ const limitesDuCode = {
   "max-depth": ["error", 3],
 };
 
-// Une couche n'importe que ce qu'elle a le droit d'appeler (ADR 002, règles 01 à 04).
-const interdire = (motifs, raison) => ({
+// Frontières entre dossiers de src/ (ADR 002, règles 01 à 04). La règle raisonne sur le fichier
+// réellement importé : `@/data/x`, `../data/x` et `@/data` sont tous vus comme src/data.
+const zone = (cible, interdits, raison) => ({ target: cible, from: interdits, message: raison });
+const frontieresEntreCouches = {
+  "import/no-restricted-paths": [
+    "error",
+    {
+      zones: [
+        zone(["./src/app", "./src/components"], ["./src/data"], "La présentation passe par les services, jamais par la couche données (règle 01)."),
+        zone("./src/services", ["./src/data", "./src/app", "./src/components", "./src/composition"], "Le service ne connaît ni la couche données ni l'interface : il définit ses contrats (règle 02)."),
+        zone("./src/data", ["./src/app", "./src/components", "./src/composition"], "La couche données ne connaît que les contrats du service (règle 03)."),
+        zone("./src/composition", ["./src/app", "./src/components"], "L'assemblage branche les services sur les données, rien d'autre (règle 04)."),
+      ],
+    },
+  ],
+};
+
+// Librairies qu'une couche n'a pas le droit d'importer.
+const interdireLibrairies = (motifs, raison) => ({
   "no-restricted-imports": ["error", { patterns: [{ group: motifs, message: raison }] }],
 });
+const reactEtNext = ["react", "react-dom", "react/*", "next", "next/*"];
 
 export default defineConfig([
   ...nextVitals,
@@ -32,24 +50,21 @@ export default defineConfig([
       "@typescript-eslint/ban-ts-comment": ["error", { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true }],
     },
   },
-  { files: ["src/**/*.{ts,tsx}"], rules: limitesDuCode },
+  { files: ["src/**/*.{ts,tsx}"], rules: { ...limitesDuCode, ...frontieresEntreCouches } },
   {
     files: ["src/app/**", "src/components/**"],
-    rules: interdire(["@/data", "@/data/*", "**/data/**", "@supabase/*"], "La présentation passe par les services (règle 01)."),
+    rules: interdireLibrairies(["@supabase/*"], "Seule la couche données importe Supabase (règle 01)."),
   },
   {
     files: ["src/services/**"],
-    rules: interdire(
-      ["react", "react-dom", "next", "next/*", "@supabase/*", "@/data/*", "@/app/*", "@/components/*", "@/composition/*"],
-      "Le service ne connaît ni React, ni Next.js, ni Supabase (règle 02).",
-    ),
+    rules: interdireLibrairies([...reactEtNext, "@supabase/*"], "Le service ne connaît ni React, ni Next.js, ni Supabase (règle 02)."),
   },
   {
     files: ["src/data/**"],
-    rules: interdire(["react", "react-dom", "next", "next/*", "@/app/*", "@/components/*", "@/composition/*"], "La couche données ne connaît que les contrats du service (règle 03)."),
+    rules: interdireLibrairies(reactEtNext, "La couche données ne connaît ni React ni Next.js (règle 03)."),
   },
   {
     files: ["src/composition/**"],
-    rules: interdire(["react", "react-dom", "@/app/*", "@/components/*"], "L'assemblage branche les services sur les données, rien d'autre (règle 04)."),
+    rules: interdireLibrairies(["react", "react-dom", "react/*"], "L'assemblage ne dessine rien (règle 04)."),
   },
 ]);
