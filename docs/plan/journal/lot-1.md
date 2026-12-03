@@ -83,6 +83,28 @@ Tenu par le coordinateur du skill `lot`, dans `docs/plan/journal/lot-1.md`. Une 
   ```
 - **Commit** : voir ci-dessous (`feat(lot-1): assemblage des tables`).
 
+## Étape 4 · Présentation
+
+- **Agent** : `dev-presentation` (Sonnet, effort moyen)
+- **Fichiers** : accueil `src/app/page.tsx` et action serveur `src/app/actions-tables.ts` ; page `src/app/tables/[id]/page.tsx` (contenu sous `<Suspense>`, exigé par `cacheComponents`) ; `src/components/tables/FormulaireCreationTable.tsx`, `TableIntrouvable.tsx` ; nouveau composant du design system `LienInvitation` (lien en lecture seule, « Copier le lien », confirmation « Lien copié. » en `role="status"`), ajouté à `docs/design-system.md`.
+- **Tests ajoutés** (10) : `LienInvitation` (lien et libellé, copie dans le presse-papiers et annonce, annonce vide au départ, copie refusée), formulaire (champ et bouton, aucune erreur au départ, erreur affichée et saisie gardée), table introuvable (message, un seul `h1`, retour à l'accueil).
+- **Sortie rouge** (extrait) :
+  ```text
+  Tests  10 failed | 12 passed (22)
+  TestingLibraryElementError: Unable to find a label with the text of: Lien d'invitation
+  TestingLibraryElementError: Unable to find an accessible element with the role "status"
+  ```
+- **Sortie verte** : `pnpm verifier` → `Test Files 13 passed (13)`, `Tests 69 passed (69)` ; `pnpm build` → `/tables/[id]` en rendu partiel.
+- **Commit** : `feat(lot-1): écrans de création et de la table`.
+
+## Test de fumée (navigateur, Playwright)
+
+- Nom fait d'espaces → « Donne un nom à ta table. » sous le champ, aucune table créée (capture `lot1-1-erreur.png`).
+- « La crypte » → redirection vers `/tables/<id>`, titre « La crypte », lien `http://localhost:3100/rejoindre/hFkhB9TVd7`, clic sur « Copier le lien » → annonce « Lien copié. » et presse-papiers égal au lien (capture `lot1-2-table.png`). Aller-retour écriture puis lecture : fait.
+- Cookies effacés (autre visiteur) → « Table introuvable » (capture `lot1-3-autre-visiteur.png`).
+- **Bug trouvé** : la console signalait `Route "/tables/[id]": Next.js encountered the unstable value Date.now() while prerendering`, levé par le client Supabase (`__loadSession`). Corrigé dans l'assemblage par `await connection()` avant la création du client (doc Next.js 16). Reproduction : ce test de fumée, rouge avant (1 erreur en console), vert après (console sans erreur, parcours refait). Pas de test automatique possible sans test de bout en bout : voir les issues.
+- Constats notés pour la vérification : lien « Retour à l'accueil » sans style du design system (violet du navigateur) ; un inconnu qui ouvre `/tables/<id>` reçoit une identité anonyme à chaque visite.
+
 ## Vérification
 
 | Vérificateur | Verdict | Constats corrigés | Issues créées |

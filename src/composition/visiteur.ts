@@ -3,10 +3,15 @@
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { lireConfigurationSupabase } from "./configuration-supabase";
 import { creerServicesTables } from "./tables";
 
 async function creerClientDuVisiteur(): Promise<SupabaseClient> {
+  // Le client Supabase lit l'heure dès sa création pour juger la session. Avec cacheComponents,
+  // Next.js 16 refuse l'heure pendant le pré-rendu : on attend d'abord une vraie requête
+  // (doc Next.js « connection », message blocking-prerender-current-time).
+  await connection();
   const magasin = await cookies();
   const { url, clePublique } = lireConfigurationSupabase();
   return createServerClient(url, clePublique, {
