@@ -5,9 +5,9 @@ export const LONGUEUR_MAX_NOM = 60;
 
 // Plages de points de code refusées dans un nom, bornes comprises : [début, fin].
 // Ces caractères sont invisibles ou inversent le sens d'écriture ; à l'affichage (lot 2) ils permettraient
-// d'usurper un autre nom. La base refuse la même liste (migration à venir) : garder les deux en accord.
+// d'usurper un autre nom. La base refuse la même liste (migration 20261204101218) : garder les deux en accord.
 // U+200C et U+200D sont volontairement absents : ce sont les liants nécessaires aux emoji composés
-// (ex. 👨‍👩‍👧) et à certaines écritures.
+// (ex. 👨\u200d👩\u200d👧) et à certaines écritures.
 export const PLAGES_CARACTERES_INVISIBLES: readonly (readonly [number, number])[] = [
   [0x0000, 0x001f], // contrôles C0
   [0x007f, 0x009f], // DEL et contrôles C1

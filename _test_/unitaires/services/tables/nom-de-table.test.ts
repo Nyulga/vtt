@@ -54,21 +54,21 @@ describe("validerNom : caractères invisibles", () => {
     ["un contrôle (U+0007)", "Cr\u0007ypte"],
     ["un contrôle C1 (U+0085)", "Cr\u0085ypte"],
     ["DEL (U+007F)", "Cr\u007Fypte"],
-    ["une inversion du sens d'écriture (U+202E)", "Cr‮ypte"],
-    ["une marque de sens (U+200F)", "Cr‏ypte"],
-    ["un isolat de sens (U+2067)", "Cr⁧ypte"],
-    ["une marque de lettre arabe (U+061C)", "Cr؜ypte"],
-    ["une espace de largeur nulle (U+200B)", "Cr​ypte"],
-    ["un tiret conditionnel (U+00AD)", "Cr­ypte"],
-    ["un séparateur invisible (U+2063)", "Cr⁣ypte"],
-    ["un BOM (U+FEFF)", "Cr﻿ypte"],
-    ["un invisible placé en bordure", "​crypte"],
+    ["une inversion du sens d'écriture (U+202E)", "Cr\u202eypte"],
+    ["une marque de sens (U+200F)", "Cr\u200fypte"],
+    ["un isolat de sens (U+2067)", "Cr\u2067ypte"],
+    ["une marque de lettre arabe (U+061C)", "Cr\u061cypte"],
+    ["une espace de largeur nulle (U+200B)", "Cr\u200bypte"],
+    ["un tiret conditionnel (U+00AD)", "Cr\u00adypte"],
+    ["un séparateur invisible (U+2063)", "Cr\u2063ypte"],
+    ["un BOM (U+FEFF)", "Cr\ufeffypte"],
+    ["un invisible placé en bordure", "\u200bcrypte"],
   ])("refuse un nom contenant %s", (_cas, nom) => {
     expect(validerNom(nom)).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
   });
 
   it("refuse un nom fait uniquement d'invisibles, comme invisible", () => {
-    expect(validerNom("​​")).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
+    expect(validerNom("\u200b\u200b")).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
   });
 
   it("juge d'abord le nom vide, avant les invisibles", () => {
@@ -76,16 +76,16 @@ describe("validerNom : caractères invisibles", () => {
   });
 
   it("juge les invisibles avant la longueur", () => {
-    expect(validerNom(`${"a".repeat(61)}​`)).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
+    expect(validerNom(`${"a".repeat(61)}\u200b`)).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
   });
 
   it("accepte un emoji composé, qui contient des liants U+200D", () => {
-    const nom = "Famille 👨‍👩‍👧";
+    const nom = "Famille 👨\u200d👩\u200d👧";
     expect(validerNom(nom)).toEqual({ ok: true, nom });
   });
 
   it("accepte le liant sans chasse U+200C", () => {
-    const nom = "می‌خواهم";
+    const nom = "می\u200cخواهم";
     expect(validerNom(nom)).toEqual({ ok: true, nom });
   });
 });
