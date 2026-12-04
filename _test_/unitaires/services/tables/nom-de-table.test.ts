@@ -140,7 +140,7 @@ describe("validerNom : autres caractères de formatage invisibles", () => {
 
   it("garde acceptés les voisins visibles des plages (U+2070, U+FFFC, U+1BC9F, U+1BCA4, U+1D172, U+1D17B)", () => {
     // Exposant zéro, caractère de remplacement d'objet, puis les voisins hors plage des deux écritures spéciales.
-    for (const voisin of ["⁰", "￼", "\u{1BC9F}", "\u{1BCA4}", "\u{1D172}", "\u{1D17B}"]) {
+    for (const voisin of ["\u2070", "\ufffc", "\u{1BC9F}", "\u{1BCA4}", "\u{1D172}", "\u{1D17B}"]) {
       expect(validerNom(voisin)).toEqual({ ok: true, nom: voisin });
     }
   });
