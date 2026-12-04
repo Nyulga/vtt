@@ -25,4 +25,14 @@ describe("Bouton", () => {
 
     expect(screen.getByRole("button", { name: "Fermer le grimoire" })).toBeDefined();
   });
+
+  it("donne un style différent à la variante bois et à la variante plume", () => {
+    render(<><Bouton variante="plume">Écrire</Bouton><Bouton variante="bois">Fermer</Bouton></>);
+
+    const classePlume = screen.getByRole("button", { name: "Écrire" }).className;
+    const classeBois = screen.getByRole("button", { name: "Fermer" }).className;
+
+    expect(classeBois).not.toBe("");
+    expect(classeBois).not.toBe(classePlume);
+  });
 });
