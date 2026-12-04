@@ -122,6 +122,37 @@ describe("validerNom : caractères de remplissage invisibles", () => {
   });
 });
 
+// Issue #18, option A : on ferme la famille connue des caractères de formatage invisibles.
+// Seules les bornes de chaque plage sont testées ; tout est en échappements, jamais d'invisible écrit tel quel.
+describe("validerNom : autres caractères de formatage invisibles", () => {
+  it.each([
+    ["un formatage abandonné, borne basse (U+206A)", "Cr\u206aypte"],
+    ["un formatage abandonné, borne haute (U+206F)", "Cr\u206fypte"],
+    ["une annotation interlinéaire, borne basse (U+FFF9)", "Cr\ufff9ypte"],
+    ["une annotation interlinéaire, borne haute (U+FFFB)", "Cr\ufffbypte"],
+    ["un formatage sténographique, borne basse (U+1BCA0)", "Cr\u{1BCA0}ypte"],
+    ["un formatage sténographique, borne haute (U+1BCA3)", "Cr\u{1BCA3}ypte"],
+    ["un formatage musical, borne basse (U+1D173)", "Cr\u{1D173}ypte"],
+    ["un formatage musical, borne haute (U+1D17A)", "Cr\u{1D17A}ypte"],
+  ])("refuse un nom contenant %s", (_cas, nom) => {
+    expect(validerNom(nom)).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
+  });
+
+  it("garde acceptés les voisins visibles des plages (U+2070, U+FFFC, U+1BC9F, U+1BCA4, U+1D172, U+1D17B)", () => {
+    // Exposant zéro, caractère de remplacement d'objet, puis les voisins hors plage des deux écritures spéciales.
+    for (const voisin of ["⁰", "￼", "\u{1BC9F}", "\u{1BCA4}", "\u{1D172}", "\u{1D17B}"]) {
+      expect(validerNom(voisin)).toEqual({ ok: true, nom: voisin });
+    }
+  });
+
+  it("compte un caractère hors BMP pour un seul : 60 caractères sténographiques visibles passent", () => {
+    // U+1BC9F est visible (point de code hors BMP, deux unités UTF-16) : la limite compte des points de code.
+    const nom = "\u{1BC9F}".repeat(60);
+    expect(validerNom(nom)).toEqual({ ok: true, nom });
+    expect(validerNom(`${nom}\u{1BC9F}`)).toEqual({ ok: false, erreur: NOM_TROP_LONG });
+  });
+});
+
 // Ces caractères sont invisibles mais indispensables aux emoji : les refuser casserait des noms légitimes.
 describe("validerNom : caractères invisibles légitimes pour les emoji", () => {
   it.each([

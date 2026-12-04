@@ -22,11 +22,14 @@ export const PLAGES_CARACTERES_INVISIBLES: readonly (readonly [number, number])[
   [0x200e, 0x200f], // marques de sens gauche-droite et droite-gauche
   [0x202a, 0x202e], // formatage bidirectionnel (dont l'inversion U+202E)
   [0x2060, 0x2064], // joint de mot et opérateurs invisibles
-  [0x2066, 0x2069], // isolats bidirectionnels
+  [0x2066, 0x206f], // isolats bidirectionnels et formatage abandonné (U+206A à U+206F)
   [0x2800, 0x2800], // braille vide
   [0x3164, 0x3164], // remplissage hangul
   [0xfeff, 0xfeff], // marque d'ordre des octets (espace insécable de largeur nulle)
   [0xffa0, 0xffa0], // remplissage hangul demi-chasse
+  [0xfff9, 0xfffb], // annotations interlinéaires
+  [0x1bca0, 0x1bca3], // formatage sténographique
+  [0x1d173, 0x1d17a], // formatage musical
 ];
 
 export const ERREUR_NOM_VIDE = "Donne un nom à ta table.";

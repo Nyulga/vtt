@@ -11,7 +11,7 @@
 -- Un test d'intégration (_test_/integration/nom-de-table-base.test.ts) parcourt la liste du service
 -- et casse si les deux divergent.
 --
--- Plages refusées, bornes comprises (expression régulière Postgres, échappements \uXXXX) :
+-- Plages refusées, bornes comprises (expression régulière Postgres, échappements \uXXXX, et \UXXXXXXXX hors du plan de base) :
 --   U+0001-U+001F  contrôles C0 (U+0000 est omis : Postgres ne peut pas le stocker dans un text)
 --   U+007F-U+009F  DEL et contrôles C1
 --   U+00AD         tiret conditionnel
@@ -24,14 +24,17 @@
 --   U+200E-U+200F  marques de sens d'écriture
 --   U+202A-U+202E  formatage bidirectionnel
 --   U+2060-U+2064  joint de mot et opérateurs invisibles
---   U+2066-U+2069  isolats bidirectionnels
+--   U+2066-U+206F  isolats bidirectionnels et formatage abandonné (U+206A à U+206F)
 --   U+2800         braille vide
 --   U+3164         remplissage hangul
 --   U+FEFF         marque d'ordre des octets
 --   U+FFA0         remplissage hangul demi-chasse
+--   U+FFF9-U+FFFB  annotations interlinéaires
+--   U+1BCA0-U+1BCA3  formatage sténographique
+--   U+1D173-U+1D17A  formatage musical
 -- Restent volontairement permis : U+200C et U+200D (liants des emoji composés et de certaines
 -- écritures), U+FE00-U+FE0F (sélecteurs de variante, par exemple l'emoji coeur U+2764 U+FE0F)
 -- et U+E0000-U+E007F (étiquettes des drapeaux).
 alter table public.tables
   add constraint tables_nom_sans_caracteres_invisibles
-  check (nom !~ '[\u0001-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f-\u1160\u17b4\u17b5\u180b-\u180f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\u2800\u3164\ufeff\uffa0]');
+  check (nom !~ '[\u0001-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f-\u1160\u17b4-\u17b5\u180b-\u180f\u200b\u200e-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\u2800\u3164\ufeff\uffa0\ufff9-\ufffb\U0001bca0-\U0001bca3\U0001d173-\U0001d17a]');
