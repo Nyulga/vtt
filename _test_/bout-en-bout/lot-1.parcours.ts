@@ -2,6 +2,7 @@
 // navigateur. Chaque parcours échoue aussi sur toute erreur en console : c'est ainsi que Next.js
 // signale une erreur de rendu, comme celle corrigée au commit 007c433 (Date.now() au pré-rendu).
 import { expect, test, type Page } from "@playwright/test";
+import { compterIdentites } from "./identites-base-locale";
 
 const LIEN_INVITATION = /^http:\/\/localhost:\d+\/rejoindre\/[A-Za-z0-9]{10}$/;
 
@@ -77,4 +78,18 @@ test("montre « Table introuvable » à un autre visiteur, sans erreur en consol
 
   await expect(autreVisiteur.getByRole("heading", { level: 1, name: "Table introuvable" })).toBeVisible();
   expect(erreurs).toEqual([]);
+});
+
+// Ouvrir une table ne donne pas d'identité : seule la création en donne une (ADR 005). Sinon, chaque
+// visite d'un lien créerait un compte jetable et épuiserait le quota de connexions anonymes.
+test("ne crée aucune identité quand un visiteur sans session ouvre une table", async ({ page, browser }) => {
+  await creerTable(page, "La forge");
+  await expect(page.getByRole("heading", { level: 1, name: "La forge" })).toBeVisible();
+  const identitesAvant = await compterIdentites();
+
+  const visiteurSansSession = await (await browser.newContext()).newPage();
+  await visiteurSansSession.goto(page.url());
+  await expect(visiteurSansSession.getByRole("heading", { level: 1, name: "Table introuvable" })).toBeVisible();
+
+  expect(await compterIdentites()).toBe(identitesAvant);
 });

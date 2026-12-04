@@ -1,6 +1,7 @@
 // Tests de l'identité anonyme du visiteur (lot 1, constats de la vérification) : seule la création
-// d'une table donne une identité ; ouvrir une table n'en crée pas ; une session illisible n'est
-// jamais remplacée en silence. Sur la base locale (ADR 004), à travers l'assemblage.
+// d'une table donne une identité ; une session illisible n'est jamais remplacée en silence. Sur la
+// base locale (ADR 004), à travers l'assemblage. Qu'ouvrir une table ne crée aucune identité se
+// prouve de bout en bout, à travers la vraie page (_test_/bout-en-bout/lot-1.parcours.ts).
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { describe, expect, it, vi } from "vitest";
 import { connecterEnAnonymeSiBesoin } from "@/composition/identite";
@@ -15,7 +16,7 @@ async function identiteDe(client: SupabaseClient): Promise<string | undefined> {
 }
 
 describe("Identité du visiteur · lecture d'une table", () => {
-  it("laisse un visiteur sans session ouvrir une table sans lui créer d'identité, et ne lui montre rien", async () => {
+  it("laisse un visiteur sans session ouvrir une table, sans rien lui montrer", async () => {
     const meneur = await nouveauVisiteur();
     const creation = await creerServicesTables(meneur.client).creerTable("La crypte");
     if (!creation.ok) throw new Error(creation.erreur);
@@ -24,7 +25,6 @@ describe("Identité du visiteur · lecture d'une table", () => {
     const table = await creerServicesTables(inconnu).ouvrirTable(creation.table.id, ORIGINE);
 
     expect(table).toBeNull();
-    expect(await identiteDe(inconnu)).toBeUndefined();
   });
 });
 
