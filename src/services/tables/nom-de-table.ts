@@ -7,19 +7,26 @@ export const LONGUEUR_MAX_NOM = 60;
 // Ces caractères sont invisibles ou inversent le sens d'écriture ; à l'affichage (lot 2) ils permettraient
 // d'usurper un autre nom. La base refuse la même liste (migration 20261204101218) : garder les deux en accord.
 // U+200C et U+200D sont volontairement absents : ce sont les liants nécessaires aux emoji composés
-// (ex. 👨\u200d👩\u200d👧) et à certaines écritures.
+// (ex. 👨\u200d👩\u200d👧) et à certaines écritures. Restent aussi permis les sélecteurs de variante
+// U+FE00 à U+FE0F et les étiquettes U+E0000 à U+E007F (emoji U+2764 U+FE0F, drapeaux à étiquettes).
 export const PLAGES_CARACTERES_INVISIBLES: readonly (readonly [number, number])[] = [
   [0x0000, 0x001f], // contrôles C0
   [0x007f, 0x009f], // DEL et contrôles C1
+  [0x00ad, 0x00ad], // tiret conditionnel
+  [0x034f, 0x034f], // joint de graphème
   [0x061c, 0x061c], // marque de lettre arabe
+  [0x115f, 0x1160], // remplissages hangul initial et médian
+  [0x17b4, 0x17b5], // voyelles khmères inhérentes invisibles
+  [0x180b, 0x180f], // sélecteurs de variante mongols et séparateur de voyelle mongol (U+180E)
+  [0x200b, 0x200b], // espace de largeur nulle
   [0x200e, 0x200f], // marques de sens gauche-droite et droite-gauche
   [0x202a, 0x202e], // formatage bidirectionnel (dont l'inversion U+202E)
-  [0x2066, 0x2069], // isolats bidirectionnels
-  [0x00ad, 0x00ad], // tiret conditionnel
-  [0x180e, 0x180e], // séparateur de voyelle mongol
-  [0x200b, 0x200b], // espace de largeur nulle
   [0x2060, 0x2064], // joint de mot et opérateurs invisibles
+  [0x2066, 0x2069], // isolats bidirectionnels
+  [0x2800, 0x2800], // braille vide
+  [0x3164, 0x3164], // remplissage hangul
   [0xfeff, 0xfeff], // marque d'ordre des octets (espace insécable de largeur nulle)
+  [0xffa0, 0xffa0], // remplissage hangul demi-chasse
 ];
 
 export const ERREUR_NOM_VIDE = "Donne un nom à ta table.";

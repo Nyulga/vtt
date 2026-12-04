@@ -89,3 +89,47 @@ describe("validerNom : caractères invisibles", () => {
     expect(validerNom(nom)).toEqual({ ok: true, nom });
   });
 });
+
+// Constat de revue de l'issue #18 : des caractères de remplissage, invisibles à l'écran, donnaient un nom vide.
+// Les caractères sont écrits en échappements : un invisible tel quel serait introuvable dans la source.
+describe("validerNom : caractères de remplissage invisibles", () => {
+  it.each([
+    ["un joint de graphème (U+034F)", "Cr\u034fypte"],
+    ["un remplissage hangul initial (U+115F)", "Cr\u115fypte"],
+    ["un remplissage hangul médian (U+1160)", "Cr\u1160ypte"],
+    ["une voyelle khmère invisible (U+17B4)", "Cr\u17b4ypte"],
+    ["une voyelle khmère invisible (U+17B5)", "Cr\u17b5ypte"],
+    ["un sélecteur de variante mongol (U+180B)", "Cr\u180bypte"],
+    ["un sélecteur de variante mongol (U+180C)", "Cr\u180cypte"],
+    ["un sélecteur de variante mongol (U+180D)", "Cr\u180dypte"],
+    ["un séparateur de voyelle mongol (U+180E)", "Cr\u180eypte"],
+    ["un sélecteur de variante mongol (U+180F)", "Cr\u180fypte"],
+    ["un braille vide (U+2800)", "Cr\u2800ypte"],
+    ["un remplissage hangul (U+3164)", "Cr\u3164ypte"],
+    ["un remplissage hangul demi-chasse (U+FFA0)", "Cr\uffa0ypte"],
+  ])("refuse un nom contenant %s", (_cas, nom) => {
+    expect(validerNom(nom)).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
+  });
+
+  it("refuse un nom fait du seul remplissage hangul U+3164", () => {
+    expect(validerNom("\u3164")).toEqual({ ok: false, erreur: ERREUR_NOM_CARACTERES_INVISIBLES });
+  });
+
+  it("garde acceptés les voisins visibles des plages (U+1810, U+2801)", () => {
+    // Chiffre mongol zéro et braille point 1 : visibles, donc légitimes.
+    expect(validerNom("\u1810")).toEqual({ ok: true, nom: "\u1810" });
+    expect(validerNom("\u2801")).toEqual({ ok: true, nom: "\u2801" });
+  });
+});
+
+// Ces caractères sont invisibles mais indispensables aux emoji : les refuser casserait des noms légitimes.
+describe("validerNom : caractères invisibles légitimes pour les emoji", () => {
+  it.each([
+    ["un emoji avec sélecteur de variante (U+2764 U+FE0F)", "\u2764\ufe0f"],
+    ["tous les sélecteurs de variante U+FE00 à U+FE0F", "a\ufe00\ufe01\ufe0e\ufe0f"],
+    ["un drapeau à étiquettes (Écosse)", "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}"],
+    ["les bornes des étiquettes U+E0000 et U+E007F", "a\u{E0000}\u{E007F}"],
+  ])("accepte %s", (_cas, nom) => {
+    expect(validerNom(nom)).toEqual({ ok: true, nom });
+  });
+});

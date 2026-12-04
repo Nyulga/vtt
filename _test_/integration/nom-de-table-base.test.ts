@@ -63,6 +63,11 @@ describe("Base · caractères invisibles dans le nom d'une table", () => {
     expect(await codeDeLErreur("Famille 👨\u200d👩\u200d👧")).toBeNull();
   });
 
+  // Le sélecteur de variante U+FE0F est permis : sans lui, l'emoji coeur s'afficherait en texte.
+  it("accepte l'emoji coeur avec son sélecteur de variante", async () => {
+    expect(await codeDeLErreur("Coeur ❤️")).toBeNull();
+  });
+
   it("accepte un nom avec le liant U+200C", async () => {
     expect(await codeDeLErreur(nomAvec(0x200c))).toBeNull();
   });

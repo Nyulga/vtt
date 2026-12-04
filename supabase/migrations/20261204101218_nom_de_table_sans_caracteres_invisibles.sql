@@ -15,16 +15,23 @@
 --   U+0001-U+001F  contrôles C0 (U+0000 est omis : Postgres ne peut pas le stocker dans un text)
 --   U+007F-U+009F  DEL et contrôles C1
 --   U+00AD         tiret conditionnel
+--   U+034F         joint de graphème
 --   U+061C         marque de lettre arabe
---   U+180E         séparateur de voyelle mongol
+--   U+115F-U+1160  remplissages hangul initial et médian
+--   U+17B4-U+17B5  voyelles khmères inhérentes invisibles
+--   U+180B-U+180F  sélecteurs de variante mongols et séparateur de voyelle mongol (U+180E)
 --   U+200B         espace de largeur nulle
 --   U+200E-U+200F  marques de sens d'écriture
 --   U+202A-U+202E  formatage bidirectionnel
 --   U+2060-U+2064  joint de mot et opérateurs invisibles
 --   U+2066-U+2069  isolats bidirectionnels
+--   U+2800         braille vide
+--   U+3164         remplissage hangul
 --   U+FEFF         marque d'ordre des octets
--- U+200C et U+200D sont volontairement permis : ce sont les liants des emoji composés et de
--- certaines écritures.
+--   U+FFA0         remplissage hangul demi-chasse
+-- Restent volontairement permis : U+200C et U+200D (liants des emoji composés et de certaines
+-- écritures), U+FE00-U+FE0F (sélecteurs de variante, par exemple l'emoji coeur U+2764 U+FE0F)
+-- et U+E0000-U+E007F (étiquettes des drapeaux).
 alter table public.tables
   add constraint tables_nom_sans_caracteres_invisibles
-  check (nom !~ '[\u0001-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]');
+  check (nom !~ '[\u0001-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f-\u1160\u17b4\u17b5\u180b-\u180f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\u2800\u3164\ufeff\uffa0]');
