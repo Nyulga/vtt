@@ -3,17 +3,7 @@
 // et sa clé publique. Jamais la base en ligne : on ne lit que la base lancée par la CLI.
 import { execSync } from "node:child_process";
 import type { TestProject } from "vitest/node";
-
-type StatutBase = { API_URL: string; PUBLISHABLE_KEY: string };
-
-function lireStatutBase(): StatutBase {
-  try {
-    const sortie = execSync("pnpm exec supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-    return JSON.parse(sortie.slice(sortie.indexOf("{")));
-  } catch {
-    throw new Error("La base de test locale ne tourne pas : lance Docker, puis `pnpm base:demarrer` (ADR 004).");
-  }
-}
+import { lireStatutBaseLocale } from "./statut-base-locale";
 
 // Si la remise à zéro échoue (un autre lancement remet déjà la base à zéro, un service est
 // arrêté…), le message donne la sortie d'erreur de la CLI : sans elle, on ne sait pas quoi faire.
@@ -27,7 +17,7 @@ function remettreBaseAZero(): void {
 }
 
 export default function preparerBase(project: TestProject) {
-  const statut = lireStatutBase();
+  const statut = lireStatutBaseLocale();
   remettreBaseAZero();
   project.provide("baseLocale", { url: statut.API_URL, clePublique: statut.PUBLISHABLE_KEY });
 }
