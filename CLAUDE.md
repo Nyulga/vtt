@@ -12,7 +12,7 @@ Pour un meneur de jeu et ses joueurs, chacun depuis son navigateur.
 - Un seul fichier de test : `pnpm test _test_/<chemin>.test.ts`
 - Lint : `pnpm lint`
 - Build : `pnpm build`
-- Tests de bout en bout (vrai navigateur, `next dev` sur le port 3200, échouent sur toute erreur en console) : `pnpm bout-en-bout`
+- Tests de bout en bout (vrai navigateur, `next dev` sur le port 3200 branché sur la base locale de `supabase status` quoi que dise `.env.local`, échouent sur toute erreur en console) : `pnpm bout-en-bout`
 - Base de test locale (Docker doit tourner, ADR 004) : `pnpm base:demarrer`, `pnpm base:reinitialiser` (remet à zéro et rejoue `supabase/migrations/`), `pnpm base:arreter`. Jamais la base en ligne pour les tests.
 - Types seuls : `pnpm types` · doublons seuls : `pnpm duplication`
 - CI : GitHub relance `pnpm verifier` et `pnpm build` à chaque push sur `dev` et chaque PR vers `main` (`.github/workflows/verifier.yml`) ; `gh run list --limit 1` donne le dernier résultat.

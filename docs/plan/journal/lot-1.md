@@ -118,11 +118,22 @@ Constats importants de `revue`, `conformite`, `securite` et `non-regression` ; m
 - **Test remplacé** (accord donné avec A) : « lève une erreur claire quand la base refuse la lecture elle-même » décrivait l'ancien comportement ; il devient « renvoie null, sans erreur, à un visiteur non connecté ».
 - **Sortie verte** : `pnpm verifier` → `Test Files 15 passed (15)`, `Tests 78 passed (78)`, `4 passed` (bout en bout).
 
+## Deuxième passage et suivants (revue)
+
+Après les corrections, `conformite`, `securite` et `non-regression` n'ont plus de constat important. `revue` en a rendu un par passage, chacun corrigé avec son rouge et son vert :
+
+- **Test de A sans preuve** : le test d'intégration passait par le service, sans la page ; son assertion `identiteDe(inconnu)` ne pouvait pas échouer. Nouveau parcours « ne crée aucune identité quand un visiteur sans session ouvre une table », qui compte les identités de la base locale (API d'administration, clé locale lue dans `supabase status`, jamais écrite ; accord de l'utilisateur). Rouge en remettant `servicesTablesEnEcriture` dans la page : `Expected: 37` / `Received: 38` ; vert une fois la page remise. Assertion vide retirée (accord). Commit `589e706`.
+- **Faux vert si `.env.local` vise la base en ligne** : `playwright.config.ts` impose à l'app des parcours l'adresse et la clé publique de `supabase status` ; lecture du statut partagée (`_test_/integration/statut-base-locale.ts`) ; compteur qui refuse 0. Rouge avec `NEXT_PUBLIC_SUPABASE_URL` factice : 5 parcours ✘ (`Connexion anonyme impossible : fetch failed`) ; vert avec la même adresse : 5 ✓. Commit `8e133be`.
+- **Mineurs du dernier passage** : statut incomplet refusé (vu déclenché : « `supabase status` ne donne pas : CHAMP_RENOMME. ») et commentaire périmé de la CI. Commit `f049a26`.
+- **Sortie verte** : `pnpm verifier` → `Test Files 15 passed (15)`, `Tests 78 passed (78)`, `5 passed` (bout en bout). Tests figés : `git diff 24687ce -- _test_/integration/lot-1.test.ts` vide.
+
 ## Vérification
 
 | Vérificateur | Verdict | Constats corrigés | Issues créées |
 |---|---|---|---|
-| revue | | | |
-| conformite | | | |
-| securite | | | |
-| non-regression | | | |
+| revue | conforme (4ᵉ passage) | constats du 1er passage (voir « Corrections ») ; test de A sans preuve ; faux vert des parcours ; statut incomplet et commentaire de la CI | #21, #22, #23 |
+| conformite | conforme (2ᵉ passage) | constats du 1er passage (voir « Corrections ») | parmi #11 à #19 |
+| securite | aucun risque bloquant (2ᵉ passage) | constats du 1er passage (voir « Corrections ») | parmi #11 à #19, #20 ; #16 complétée |
+| non-regression | aucune régression (2ᵉ passage) | constats du 1er passage (voir « Corrections ») | parmi #11 à #19 |
+
+CI verte sur chaque correction (runs 47307445661, 47309971545 ; dernier push : voir le bilan).
