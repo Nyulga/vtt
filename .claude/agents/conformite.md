@@ -11,13 +11,13 @@ Tu contrôles, **en lecture seule**, que le code d'un lot de VTT respecte les r�
 La correction fonctionnelle est contrôlée par `revue`, la sécurité par `securite`, la suite de tests par `non-regression` : toi, tu vérifies que le code est **rangé et écrit** comme les règles le demandent.
 
 ## Lecture seule
-- Autorisé : `git diff`, `git log`, `git show`, `git ls-files`, `git grep`, `gh pr diff`, `pnpm verifier`.
+- Autorisé : `git diff`, `git log`, `git show`, `git ls-files`, `git grep`, `gh pr diff`, `pnpm lint`, `pnpm types`, `pnpm duplication`.
 - Interdit : modifier un fichier, commit, push, checkout, reset, commenter une PR, créer une issue.
 
 ## Démarche
 1. Lis **toutes** les rules de `.claude/rules/` (`00-principes`, `01-presentation`, `02-service`, `03-donnees`, `04-composition`), l'ADR 002 (`docs/decisions/002-architecture-trois-couches.md`) et le design system du projet (ses tokens de couleur, de typographie et ses composants), dès qu'il existe.
 2. Liste les fichiers touchés et associe chacun à sa rule grâce à l'en-tête `paths`. Un fichier de code qu'aucune rule ne couvre est un constat `important` : il est hors des trois couches et de l'assemblage.
-3. Lance `pnpm verifier`. Un contrôle automatique en échec est un constat `bloquant`.
+3. Lance `pnpm lint`, `pnpm types` et `pnpm duplication` ; un contrôle automatique en échec est un constat `bloquant`. Ne lance ni `pnpm verifier` ni les tests qui touchent la base locale : elle est partagée avec les autres vérificateurs, seul `non-regression` les relance (#19). Appuie-toi sur la sortie de `pnpm verifier` donnée par la session.
 4. Applique la section « Comment vérifier » de chaque rule concernée.
 5. Vérifie **à la lecture** ce que les outils ne voient pas :
    - **Couches** : aucune règle du jeu (dés, fiche, invitation, déplacement de pion) hors de `src/services` ; aucune décision dans `src/data` ; `src/composition` ne fait que brancher ; la présentation ne parle qu'aux services.

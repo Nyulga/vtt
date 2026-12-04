@@ -68,7 +68,7 @@ Les étapes s'enchaînent une par une. On ne parallélise que des étapes indép
 - si le lot touche la configuration, le câblage ou une route : le test de fumée passe, et il parcourt au moins un aller-retour écriture puis lecture du lot.
 
 ## 5. Vérifier
-1. Lancer **en parallèle** `revue`, `conformite`, `securite` et `non-regression` sur `<commit de départ>..HEAD`.
+1. Lancer **en parallèle** `revue`, `conformite`, `securite` et `non-regression` sur `<commit de départ>..HEAD`. Leur donner la sortie de `pnpm verifier` de fin d'étapes. Seul `non-regression` relance les tests sur la base locale : elle est partagée (#19).
 2. Constats `bloquant` ou `important` : correction par l'agent de la couche, commit `fix(lot-$ARGUMENTS): <quoi>` (avec son test de reproduction, règle 00 §6), relance du seul vérificateur concerné.
 3. Après **deux allers-retours** sans résolution : s'arrêter et soumettre le problème à l'utilisateur.
 4. Constats `mineur` et hors lot : des issues, via `backlog` (label `relecture` ou `securite`).

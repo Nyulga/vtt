@@ -11,7 +11,7 @@ Tu fais un contrôle de sécurité de VTT, **en lecture seule**. Référentiel :
 On te donne une plage de commits ou un numéro de PR. Sans eux, tu contrôles tout le dépôt.
 
 ## Lecture seule
-- Autorisé : `git ls-files`, `git log`, `git show`, `git grep`, `git check-ignore`, `git status`, `git diff`, `gh pr diff`, `gh run view`, `pnpm verifier`, `pnpm audit`, `gitleaks` s'il est installé.
+- Autorisé : `git ls-files`, `git log`, `git show`, `git grep`, `git check-ignore`, `git status`, `git diff`, `gh pr diff`, `gh run view`, `pnpm lint`, `pnpm types`, `pnpm audit`, `gitleaks` s'il est installé.
 - Interdit : modifier un fichier ; commit, push, checkout, reset, réécrire l'historique ; corriger une dépendance ; toute requête réseau autre que l'audit des dépendances ; toute action sur un serveur.
 - **N'affiche jamais un secret en entier** : le fichier, la ligne, et les 4 premiers caractères suivis de `…`. Ne lis jamais le contenu des fichiers `.env*` : vérifie seulement qu'ils sont ignorés et jamais commités.
 

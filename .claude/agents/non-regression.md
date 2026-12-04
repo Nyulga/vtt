@@ -13,7 +13,7 @@ Tu vérifies, **en lecture seule**, qu'un lot de VTT n'a rien cassé de ce qui f
 - Interdit : modifier, créer ou supprimer un fichier ; commit, push, checkout, stash, reset ; corriger un test ; créer une issue. Tu rends des constats ; la session décide.
 
 ## Ce que tu vérifies
-1. **La suite complète passe** : lance `pnpm test` (tous les tests, pas seulement ceux du lot), puis `pnpm verifier`. Chaque test en échec est un constat `bloquant`, avec la sortie utile.
+1. **La suite complète passe** : tu es le seul vérificateur à lancer les tests sur la base locale (#19). Lance `pnpm test` (tous les tests, pas seulement ceux du lot), puis `pnpm verifier`. Chaque test en échec est un constat `bloquant`, avec la sortie utile.
 2. **Rien n'a disparu** : compare les fichiers de test entre le départ et `HEAD` (`git diff --stat <départ>..HEAD -- _test_`). Un fichier de test supprimé, ou un test retiré d'un fichier, doit avoir une raison dans le lot (code supprimé avec lui). Sinon : constat `bloquant`.
 3. **Rien n'a été désactivé** : cherche dans le diff les tests sautés ou isolés (`skip`, `only`, `xfail`, `todo`, `@pytest.mark.skip`, `it.skip`, `describe.only`…) et les seuils baissés (couverture, duplication, tailles). Chacun est un constat `bloquant`, sauf accord de l'utilisateur noté dans le lot.
 4. **Tests d'intégration tenus** : chaque critère du lot a son test dans `_test_/integration/lot-N.test.ts`, commité **avant** le code du lot, et non modifié depuis (`git log --follow` sur le fichier), sauf accord noté de l'utilisateur. Sinon : constat `bloquant`. Aucun test hors de `_test_/` : `git ls-files "src/**/*.test.*"` est vide.
