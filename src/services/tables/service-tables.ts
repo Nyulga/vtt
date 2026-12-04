@@ -30,5 +30,3 @@ export function creerServiceTables({ depot, hasard }: DependancesServiceTables) 
     },
   };
 }
-
-export type ServiceTables = ReturnType<typeof creerServiceTables>;
