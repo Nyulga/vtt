@@ -1,7 +1,8 @@
 // Tests du dépôt des tables sur Supabase, contre la base locale réelle (ADR 004) : traduction
 // des colonnes de la base vers le contrat du service, et cas où trouverParId doit répondre null
 // sans erreur, puisque l'id peut venir d'une adresse web tapée à la main.
-import { describe, expect, it } from "vitest";
+import { createClient } from "@supabase/supabase-js";
+import { describe, expect, inject, it } from "vitest";
 import { creerDepotTablesSupabase } from "@/data/tables/depot-tables-supabase";
 import { nouveauVisiteur, visiteurSansConnexion, type Visiteur } from "../../integration/visiteurs";
 
@@ -64,6 +65,20 @@ describe("Dépôt des tables Supabase · trouverParId", () => {
       expect(await creerDepotTablesSupabase(visiteur.client).trouverParId(id)).toBeNull();
     },
   );
+
+  // Une vraie erreur de lecture (jeton illisible, refusé par l'API) ne doit jamais se confondre avec
+  // « table absente » : elle remonte avec son code, sinon une panne passerait pour un lien périmé.
+  it("lève l'erreur de la base, avec son code, quand la lecture échoue", async () => {
+    const { url, clePublique } = inject("baseLocale");
+    const clientAuJetonIllisible = createClient(url, clePublique, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { headers: { Authorization: "Bearer jeton-illisible" } },
+    });
+
+    await expect(creerDepotTablesSupabase(clientAuJetonIllisible).trouverParId(crypto.randomUUID())).rejects.toThrow(
+      /^Lecture de la table impossible : .*\(code PGRST\d+\)$/,
+    );
+  });
 
   // Un visiteur non connecté peut ouvrir le lien d'une table : la base doit lui répondre « rien »
   // sans erreur, pour que l'app n'ait pas à lui créer une identité jetable avant de lire.
