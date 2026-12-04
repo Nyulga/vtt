@@ -34,7 +34,7 @@ description: Écrit et vérifie les messages de commit au format Conventional Co
 ## Les règles
 
 - Le type est l'un de ceux du tableau.
-- La portée est facultative, en minuscules : lettres, chiffres, tirets. Prends le nom d'une couche ou d'un dossier du projet (`ui`, `api`, `db`…).
+- La portée est facultative, en minuscules : lettres, chiffres, tirets. Portées du VTT : les couches `presentation`, `service`, `donnees`, `composition` ; le design system `design` ; le harnais `rules`, `agents`, `skills`, `hooks`, `decisions`.
 - La description commence par une minuscule, à l'impératif (« add », « ajoute »), sans point final, 100 caractères au plus.
 - Un changement qui casse la compatibilité : `!` après le type (`feat!:`) et un pied `BREAKING CHANGE:` qui dit quoi faire.
 - Un commit = un changement. Deux changements sans rapport : deux commits.

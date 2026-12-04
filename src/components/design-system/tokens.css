@@ -1,0 +1,106 @@
+/* Tokens du design system « grimoire » : seul endroit où vivent les couleurs, les polices,
+   les espacements et les textures du VTT (règle 01, ADR 003). Les valeurs viennent de la maquette
+   docs/design/maquette-grimoire.html : un grimoire de cuir sur une table de taverne, à la bougie.
+   Le mode nuit, « codex nocturne », suit le réglage de l'ordinateur. */
+:root {
+  color-scheme: light;
+
+  /* La table de taverne, sous le livre */
+  --table: #4a3322;
+  --table-veine: #3a281a;
+  --sur-table: #ecdcb4;
+
+  /* Le livre : cuir, dorure, pages et encres */
+  --cuir: #5b2a1d;
+  --cuir-sombre: #3e1c13;
+  --or: #b8913f;
+  --page: #e8d9b0;
+  --page-bord: #c9b27a;
+  --papier-lettre: #f1e6c8;
+  --encre: #2a1c10;
+  --encre-pale: #6b5638;
+  --rubrique: #9b2c1c;
+  --succes: #3d6b35;
+  --lueur: rgba(255, 186, 104, 0.34);
+
+  /* La carte et le brouillard de guerre */
+  --brouillard: #1b140e;
+  --carte-sol: #e3d3a6;
+  --carte-mur: #3b2c1c;
+
+  /* Une couleur par joueur : rubans des signets et pions */
+  --ruban-1: #9b2c1c;
+  --ruban-2: #8a6a1f;
+  --ruban-3: #3f5e3a;
+  --ruban-4: #34506b;
+  --ruban-5: #5b3a5e;
+  --sur-ruban: #f3e8cc;
+  --pion-1: #9b2c1c;
+  --pion-2: #8a6a1f;
+  --pion-3: #2f5a6b;
+  --pion-monstre: #2c2a22;
+
+  /* Polices : les variables --police-* sont posées par next/font dans src/app/layout.tsx */
+  --f-gothique: var(--police-gothique), "Old English Text MT", "Times New Roman", serif;
+  --f-titre: var(--police-titre), "Cormorant SC", Georgia, serif;
+  --f-plume: var(--police-plume), Georgia, serif;
+  --f-texte: var(--police-texte), Garamond, Georgia, serif;
+
+  /* Tailles de texte et interlignes */
+  --taille-petite: 1rem;
+  --taille-texte: 1.1rem;
+  --taille-plume: 1.25rem;
+  --taille-titre: clamp(1.6rem, 3vw, 2.15rem);
+  --interligne: 1.62;
+  --interligne-titre: 1.15;
+
+  /* Espacements, largeurs, traits et arrondis */
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 16px;
+  --espace-4: 24px;
+  --espace-5: 44px;
+  --largeur-page: 720px;
+  --trait: 1px;
+  --trait-plume: 1.5px;
+  --rayon: 3px;
+
+  /* Ombres : le livre et les boutons posés sur la table, éclairés de face */
+  --ombre-bouton: inset 0 -2px 0 rgb(0 0 0 / 25%), 0 2px 0 rgb(0 0 0 / 15%);
+  --ombre-page: 0 20px 40px rgb(0 0 0 / 50%);
+
+  /* Textures dessinées en SVG, sans image à télécharger */
+  --fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --table: #16110d;
+    --table-veine: #0f0b08;
+    --sur-table: #cdbb92;
+    --cuir: #1f1915;
+    --cuir-sombre: #0e0b09;
+    --or: #d6b25e;
+    --page: #2b251d;
+    --page-bord: #4a3f2e;
+    --papier-lettre: #38301f;
+    --encre: #eadbb5;
+    --encre-pale: #a8977a;
+    --rubrique: #e0755a;
+    --succes: #9ccc84;
+    --lueur: rgba(150, 175, 255, 0.15);
+    --brouillard: #07060a;
+    --carte-sol: #3a3226;
+    --carte-mur: #100d0a;
+    --ruban-1: #8e3424;
+    --ruban-2: #7a5e1c;
+    --ruban-3: #3c5a37;
+    --ruban-4: #2f4a66;
+    --ruban-5: #573858;
+    --pion-1: #e0755a;
+    --pion-2: #d6b25e;
+    --pion-3: #7fb3c9;
+    --pion-monstre: #9a9580;
+  }
+}

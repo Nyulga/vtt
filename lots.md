@@ -11,11 +11,11 @@ Avant le lot 1 : le design system est posé. On ne code aucun écran sans lui.
 **Dépend de** : aucun.
 
 **Critères d'acceptation**
-- [ ] Étant donné un visiteur, quand il crée une table nommée « La crypte », alors la table existe et il en est le meneur.
-- [ ] Étant donné une table créée, quand le meneur l'ouvre, alors il voit un lien d'invitation unique et peut le copier.
-- [ ] Étant donné un nom vide ou de plus de 60 caractères, quand on valide, alors la table n'est pas créée et un message dit pourquoi.
+- [x] Étant donné un visiteur, quand il crée une table nommée « La crypte », alors la table existe et il en est le meneur.
+- [x] Étant donné une table créée, quand le meneur l'ouvre, alors il voit un lien d'invitation unique et peut le copier.
+- [x] Étant donné un nom vide ou de plus de 60 caractères, quand on valide, alors la table n'est pas créée et un message dit pourquoi.
 
-**Statut** : à faire
+**Statut** : terminé sur `dev` (issue #1), en attente de la PR `dev` → `main`
 
 ## Lot 2 · Rejoindre une table par le lien, avec un pseudo
 

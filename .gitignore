@@ -22,3 +22,25 @@ LISEZMOI.md
 
 # État du harnais (outil privé) : reste en local
 .claude/harnais.md
+
+# Dépendances, builds et fichiers générés par Next.js
+/node_modules
+/.pnp
+.pnp.*
+/coverage
+/.next/
+/out/
+/build
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
+
+# Notice pour agents recréée par `next dev` : doublon de CLAUDE.md et Context7 (étape 1)
+AGENTS.md
+
+# Résultats des tests de bout en bout (Playwright)
+/test-results/
+/playwright-report/

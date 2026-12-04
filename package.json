@@ -1,0 +1,42 @@
+{
+  "name": "vtt",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings 0",
+    "test": "vitest run",
+    "types": "next typegen && tsc --noEmit",
+    "duplication": "jscpd src --threshold 2 --min-lines 5 --reporters console --format typescript,tsx,css",
+    "verifier": "pnpm lint && pnpm types && pnpm duplication && pnpm test && pnpm bout-en-bout",
+    "base:demarrer": "supabase start",
+    "base:arreter": "supabase stop",
+    "base:reinitialiser": "supabase db reset",
+    "bout-en-bout": "playwright test"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "jscpd": "^5.4.3",
+    "jsdom": "^31.0.1",
+    "supabase": "^3.5.0",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.21.0"
+}

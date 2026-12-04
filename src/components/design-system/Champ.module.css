@@ -1,0 +1,41 @@
+/* Styles du Champ : une ligne d'écriture à la plume sur la page du grimoire. */
+.champ {
+  display: grid;
+  gap: var(--espace-1);
+  margin-block: var(--espace-3);
+}
+
+.champ label {
+  font: var(--taille-petite) var(--f-titre);
+  color: var(--encre-pale);
+}
+
+.champ input {
+  font: var(--taille-plume) var(--f-plume);
+  color: var(--encre);
+  background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: var(--trait-plume) solid color-mix(in srgb, var(--encre-pale) 70%, transparent);
+  padding: var(--espace-1) 0;
+  border-radius: 0;
+}
+
+.champ input[aria-invalid="true"] {
+  border-bottom-color: var(--rubrique);
+}
+
+.aide,
+.erreur {
+  margin: var(--espace-1) 0 0;
+  font: italic var(--taille-texte) var(--f-plume);
+}
+
+.aide {
+  color: var(--encre-pale);
+}
+
+.erreur {
+  color: var(--rubrique);
+}

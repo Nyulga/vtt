@@ -1,0 +1,31 @@
+/* Styles de base du VTT : la table de taverne en fond, le focus clavier toujours visible, et les
+   animations coupées quand l'utilisateur le demande (accessibilité minimale, règle 01). */
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding-inline: max(var(--espace-3), env(safe-area-inset-left, 0px));
+  background-color: var(--table);
+  background-image: var(--fibres),
+    repeating-linear-gradient(91deg, var(--table) 0 22px, var(--table-veine) 22px 23px, var(--table) 23px 61px);
+  color: var(--sur-table);
+  font-family: var(--f-texte);
+}
+
+:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
