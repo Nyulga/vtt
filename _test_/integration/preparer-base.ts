@@ -5,14 +5,25 @@ import { execSync } from "node:child_process";
 import type { TestProject } from "vitest/node";
 import { lireStatutBaseLocale } from "./statut-base-locale";
 
+type EchecCommande = { status?: number | null; stdout?: string; stderr?: string };
+
 // Si la remise à zéro échoue (un autre lancement remet déjà la base à zéro, un service est
-// arrêté…), le message donne la sortie d'erreur de la CLI : sans elle, on ne sait pas quoi faire.
+// arrêté…), le message donne le code de sortie et les deux sorties de la CLI : la cause peut être
+// dans l'une ou l'autre, et sans elle on ne sait pas quoi faire (issue #23).
+function decrireEchec(erreur: EchecCommande): string {
+  return [
+    `code de sortie : ${erreur.status ?? "inconnu"}`,
+    `sortie d'erreur : ${erreur.stderr?.trim() || "vide"}`,
+    `sortie standard : ${erreur.stdout?.trim() || "vide"}`,
+  ].join("\n");
+}
+
 function remettreBaseAZero(): void {
   try {
-    execSync("pnpm exec supabase db reset", { encoding: "utf8", stdio: ["ignore", "ignore", "pipe"] });
+    execSync("pnpm exec supabase db reset", { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   } catch (erreur) {
-    const sortieErreur = (erreur as { stderr?: string }).stderr?.trim() || "aucune sortie d'erreur";
-    throw new Error(`Remise à zéro de la base locale impossible (pnpm base:reinitialiser) :\n${sortieErreur}`);
+    const cause = decrireEchec(erreur as EchecCommande);
+    throw new Error(`Remise à zéro de la base locale impossible (pnpm base:reinitialiser) :\n${cause}`);
   }
 }
 
