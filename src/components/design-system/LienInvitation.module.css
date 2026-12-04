@@ -10,21 +10,6 @@
   box-shadow: var(--ombre-bouton);
 }
 
-.lettre label {
-  font: var(--taille-petite) var(--f-titre);
-  color: var(--encre-pale);
-}
-
-.lettre input {
-  font: var(--taille-plume) var(--f-plume);
-  color: var(--encre);
-  width: 100%;
-  box-sizing: border-box;
-  background: color-mix(in srgb, var(--encre) 6%, transparent);
-  border: var(--trait) dashed var(--page-bord);
-  padding: var(--espace-2);
-}
-
 .lettre button {
   justify-self: start;
 }
