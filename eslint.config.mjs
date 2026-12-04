@@ -5,7 +5,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-// Limites chiffrées de la règle 00 §3, pour tout le code de l'app.
+// Limites chiffrées de la règle 00 §3, pour tout le code : app, tests et configuration (#8).
 const limitesDuCode = {
   "max-lines": ["error", { max: 250 }],
   "max-lines-per-function": ["error", { max: 60 }],
@@ -50,7 +50,8 @@ export default defineConfig([
       "@typescript-eslint/ban-ts-comment": ["error", { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true }],
     },
   },
-  { files: ["src/**/*.{ts,tsx}"], rules: { ...limitesDuCode, ...frontieresEntreCouches } },
+  { files: ["**/*.{ts,tsx,mts,mjs}"], rules: limitesDuCode },
+  { files: ["src/**/*.{ts,tsx}"], rules: frontieresEntreCouches },
   {
     files: ["src/app/**", "src/components/**"],
     rules: interdireLibrairies(["@supabase/*"], "Seule la couche données importe Supabase (règle 01)."),
